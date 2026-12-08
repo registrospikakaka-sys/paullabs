@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Escapa de los tiburones · PauLLaBS</title>
+<title>Escape the Sharks · PauLLaBS</title>
 <style>
 /* VOICE: alegre, aventura de playa para niños de 6 a 10 años
    IDEA: un tablero de isla tropical, como un juego de mesa pintado
@@ -54,21 +54,21 @@ button:focus-visible{outline:3px solid #ffe066;outline-offset:2px}
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="../">← Volver a PauLLaBS</a>
-  <h1>Escapa de los tiburones</h1>
+  <a class="back" href="../">← Back to PauLLaBS</a>
+  <h1>Escape the Sharks</h1>
   <div class="hud">
-    <span class="pill">Nivel <b id="hLvl">1</b>/8</span>
-    <span class="pill">Vidas <b id="hLives">♥♥♥</b></span>
-    <span class="pill">Estrellas <b id="hStars">0</b></span>
-    <span class="pill">Monedas <b id="hCoins">0</b></span>
-    <button id="mute" type="button" aria-pressed="false">Sonido: sí</button>
+    <span class="pill">Level <b id="hLvl">1</b>/8</span>
+    <span class="pill">Lives <b id="hLives">♥♥♥</b></span>
+    <span class="pill">Stars <b id="hStars">0</b></span>
+    <span class="pill">Coins <b id="hCoins">0</b></span>
+    <button id="mute" type="button" aria-pressed="false">Sound: on</button>
   </div>
   <div class="frame" id="frame">
-    <canvas id="cv" aria-label="Mar con islas y tiburones"></canvas>
+    <canvas id="cv" aria-label="Sea with islands and sharks"></canvas>
     <div class="ov on" id="ov"><div class="card" id="card"></div></div>
   </div>
   <div class="items" id="items"></div>
-  <p class="help">Toca o haz clic en el mar para mover la balsa (o usa las flechas). Dispara el arpón con la tecla espacio o el botón (apunta solo al tiburón más cercano). Los demás objetos van con los botones o con las teclas 1 a 6. En las islas estás a salvo.</p>
+  <p class="help">Tap or click the sea to move your raft (or use the arrow keys). Fire the harpoon with the space bar or its button (it aims at the nearest shark by itself). Use the other items with their buttons or keys 1 to 6. You are safe on the islands.</p>
 </div>
 <script>
 {
@@ -85,25 +85,25 @@ const ICON={
  horn:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#c2410c" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff"/><path d="M4 8a20 20 0 0 1 8-5M36 8a20 20 0 0 0-8-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
 };
 const ITEMS=[
- {id:'harpoon',name:'Arpón',desc:'dispara al tiburón más cercano y lo deja mareado'},
- {id:'net',name:'Red',desc:'atrapa a un tiburón unos segundos'},
- {id:'fish',name:'Pescado',desc:'los tiburones van a comérselo'},
- {id:'bubble',name:'Burbuja',desc:'te protege unos segundos'},
- {id:'turbo',name:'Remo turbo',desc:'vas mucho más rápido'},
- {id:'horn',name:'Tambor',desc:'asusta a los tiburones cercanos'}];
+ {id:'harpoon',name:'Harpoon',desc:'shoots the nearest shark and makes it dizzy'},
+ {id:'net',name:'Net',desc:'traps a shark for a few seconds'},
+ {id:'fish',name:'Fish',desc:'the sharks swim off to eat it'},
+ {id:'bubble',name:'Bubble',desc:'protects you for a few seconds'},
+ {id:'turbo',name:'Turbo oar',desc:'you go much faster'},
+ {id:'horn',name:'Drum',desc:'scares nearby sharks away'}];
 const QS=[
- ['Seguridad','Alguien que no conoces te pide tu dirección en un juego online. ¿Qué haces?',['Se la doy','No se la doy y aviso a un adulto','Le mando una foto de mi casa'],1],
- ['Privacidad','¿Cuál es una buena contraseña?',['Mi nombre','1234','Una mezcla secreta de letras y números'],2],
- ['Respeto','Un compañero se cae en el recreo. ¿Qué haces?',['Me río','Le ayudo a levantarse','Le hago un vídeo'],1],
- ['Seguridad','Ves la aleta de un tiburón cerca de la playa. ¿Qué haces?',['Salgo del agua y aviso a un socorrista','Intento tocarlo','Le tiro arena'],0],
- ['Privacidad','¿Con quién puedes compartir tu contraseña?',['Con mis padres o tutores','Con todos mis amigos','Con quien me la pida en un juego'],0],
- ['Respeto','Alguien escribe cosas feas a tu amigo en un chat. ¿Qué haces?',['Escribo cosas más feas','Se lo cuento a un adulto de confianza','Nada, no es mi problema'],1],
- ['Seguridad','Para bañarte en el mar lo mejor es...',['Ir solo donde nadie me vea','Bañarme con un adulto vigilando','Saltar desde las rocas'],1],
- ['Respeto','Quieres jugar con el juguete de otro niño. ¿Qué haces?',['Se lo quito','Le pregunto si me lo deja','Lo escondo'],1],
- ['Privacidad','Un mensaje dice: "¡Has ganado un premio, escribe tus datos!"',['Escribo mis datos','Pregunto a un adulto antes','Se lo envío a todos'],1],
- ['Respeto','Tu amigo no quiere jugar a lo que tú quieres. ¿Qué haces?',['Respeto lo que decide','Me enfado','Le obligo'],0],
- ['Seguridad','¿Qué hay que ponerse para ir en barca?',['Un chaleco salvavidas','Zapatos de tacón','Un disfraz de pez'],0],
- ['Océano','¿Qué les gusta comer a los tiburones de este juego?',['Pizza','Pescado','Helado'],1]];
+ ['Safety','Someone you don\'t know asks for your address in an online game. What do you do?',['I give it to them','I don\'t give it and I tell an adult','I send them a photo of my house'],1],
+ ['Privacy','Which one is a good password?',['My name','1234','A secret mix of letters and numbers'],2],
+ ['Respect','A classmate falls down at break time. What do you do?',['I laugh','I help them get up','I film them'],1],
+ ['Safety','You see a shark fin near the beach. What do you do?',['I get out of the water and tell a lifeguard','I try to touch it','I throw sand at it'],0],
+ ['Privacy','Who can you share your password with?',['My parents or guardians','All my friends','Anyone who asks in a game'],0],
+ ['Respect','Someone writes mean things to your friend in a chat. What do you do?',['I write meaner things','I tell an adult I trust','Nothing, it\'s not my problem'],1],
+ ['Safety','The best way to swim in the sea is...',['Alone where nobody can see me','With an adult watching','Jumping off the rocks'],1],
+ ['Respect','You want to play with another kid\'s toy. What do you do?',['I take it','I ask if I can borrow it','I hide it'],1],
+ ['Privacy','A message says: "You won a prize, type in your details!"',['I type in my details','I ask an adult first','I send it to everyone'],1],
+ ['Respect','Your friend doesn\'t want to play what you want. What do you do?',['I respect their choice','I get angry','I make them do it'],0],
+ ['Safety','What should you wear on a boat?',['A life jacket','High heels','A fish costume'],0],
+ ['Ocean','What do the sharks in this game like to eat?',['Pizza','Fish','Ice cream'],1]];
 
 let S={lvl:1,lives:3,stars:0,coins:0,inv:{harpoon:5,net:1,fish:1,bubble:1,turbo:0,horn:0},muted:false};
 let G=null,state='menu',qOrder=[],lastT=0,keys={},target=null,shake=0;
@@ -142,7 +142,7 @@ function buildLevel(n){
 
 /* ---------- objetos ---------- */
 function renderItems(){
- $('items').innerHTML=ITEMS.map((it,i)=>`<button class="it${G&&G.p[it.id]>0?' act':''}" data-i="${i}" type="button" ${S.inv[it.id]>0&&state==='play'?'':'disabled'} title="${it.name}: ${it.desc}">${ICON[it.id]}<span class="n">${it.name} ×${S.inv[it.id]}</span><span class="k">tecla ${i+1}${i===0?' o espacio':''}</span></button>`).join('');
+ $('items').innerHTML=ITEMS.map((it,i)=>`<button class="it${G&&G.p[it.id]>0?' act':''}" data-i="${i}" type="button" ${S.inv[it.id]>0&&state==='play'?'':'disabled'} title="${it.name}: ${it.desc}">${ICON[it.id]}<span class="n">${it.name} ×${S.inv[it.id]}</span><span class="k">key ${i+1}${i===0?' or space':''}</span></button>`).join('');
 }
 function useItem(i){
  const it=ITEMS[i];if(state!=='play'||!it||S.inv[it.id]<=0)return;
@@ -164,26 +164,26 @@ $('items').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)use
 function hud(){$('hLvl').textContent=S.lvl;$('hLives').textContent='♥'.repeat(S.lives)+'♡'.repeat(Math.max(0,3-S.lives));$('hStars').textContent=S.stars;$('hCoins').textContent=S.coins}
 function show(html){card.innerHTML=html;ov.classList.add('on');const b=card.querySelector('button');if(b)b.focus({preventScroll:true})}
 function hide(){ov.classList.remove('on')}
-function menu(){state='menu';show(`<h2>¡Escapa de los tiburones!</h2><p>Estás en una isla rodeada de tiburones. Cruza el mar en tu balsa hasta la isla de la bandera para pasar de nivel.</p><p>Defiéndete con el <b>arpón</b> (deja mareados a los tiburones) y la <b>red</b> (los atrapa). Además, el <b>pescado</b> distrae, la <b>burbuja</b> protege, el <b>remo turbo</b> acelera y el <b>tambor</b> asusta.</p><button class="btn" id="go" type="button">Jugar</button>`);$('go').onclick=()=>{tone(1,.01);askQuestion()}}
+function menu(){state='menu';show(`<h2>Escape the Sharks!</h2><p>You are on an island surrounded by sharks. Cross the sea on your raft to the island with the flag to reach the next level.</p><p>Defend yourself with the <b>harpoon</b> (it makes sharks dizzy) and the <b>net</b> (it traps them). Also, the <b>fish</b> distracts them, the <b>bubble</b> protects you, the <b>turbo oar</b> speeds you up and the <b>drum</b> scares them away.</p><button class="btn" id="go" type="button">Play</button>`);$('go').onclick=()=>{tone(1,.01);askQuestion()}}
 function askQuestion(){
  state='quiz';if(!qOrder.length)qOrder=QS.map((_,i)=>i).sort(()=>Math.random()-.5);
  const q=QS[qOrder.pop()];
- show(`<span class="tag">${q[0]}</span><h2>Nivel ${S.lvl}</h2><p><b>${q[1]}</b></p><p style="font-size:15px">Si aciertas ganas una estrella y un objeto.</p><div class="ans">${q[2].map((a,i)=>`<button type="button" data-a="${i}">${'ABC'[i]}) ${a}</button>`).join('')}</div><div id="fb"></div>`);
+ show(`<span class="tag">${q[0]}</span><h2>Level ${S.lvl}</h2><p><b>${q[1]}</b></p><p style="font-size:15px">Get it right to win a star and an item.</p><div class="ans">${q[2].map((a,i)=>`<button type="button" data-a="${i}">${'ABC'[i]}) ${a}</button>`).join('')}</div><div id="fb"></div>`);
  card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
   const ok=+b.dataset.a===q[3];card.querySelectorAll('[data-a]').forEach(x=>{x.disabled=true;if(+x.dataset.a===q[3])x.classList.add('ok')});
-  let msg;S.qok=ok;if(ok){const it=ITEMS[Math.floor(Math.random()*ITEMS.length)];S.inv[it.id]++;S.stars++;SND.ok();msg=`¡Muy bien! Ganas una estrella y un objeto: <b>${it.name}</b>.`}
-  else{b.classList.add('no');SND.no();msg='¡Casi! La respuesta buena está en verde. ¡A por los tiburones!'}
-  $('fb').innerHTML=`<p>${msg}</p><button class="btn" id="go" type="button">¡A navegar!</button>`;hud();$('go').focus();$('go').onclick=startLevel});
+  let msg;S.qok=ok;if(ok){const it=ITEMS[Math.floor(Math.random()*ITEMS.length)];S.inv[it.id]++;S.stars++;SND.ok();msg=`Well done! You win a star and an item: <b>${it.name}</b>.`}
+  else{b.classList.add('no');SND.no();msg='So close! The right answer is in green. Now, on to the sharks!'}
+  $('fb').innerHTML=`<p>${msg}</p><button class="btn" id="go" type="button">Set sail!</button>`;hud();$('go').focus();$('go').onclick=startLevel});
 }
 function startLevel(){buildLevel(S.lvl);S.inv.harpoon=Math.max(S.inv.harpoon,5);G.qok=S.qok;state='play';hide();renderItems();hud()}
 function levelDone(){
  state='done';SND.win();let st=1+(G.hits===0?1:0)+(G.qok?1:0);S.stars+=1+(G.hits===0?1:0);hud();
  const stars=[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('');
- if(S.lvl>=8){show(`<h2>¡Has llegado a la Isla del Tesoro!</h2><div class="stars">${stars}</div><p>Has escapado de todos los tiburones. Tienes ${S.stars} estrellas y ${S.coins} monedas.</p><button class="btn" id="go" type="button">Jugar otra vez</button>`);$('go').onclick=()=>{S={...S,lvl:1,lives:3,stars:0,coins:0,inv:{harpoon:5,net:1,fish:1,bubble:1,turbo:0,horn:0}};hud();askQuestion()};return}
- show(`<h2>¡Nivel ${S.lvl} superado!</h2><div class="stars">${stars}</div><p>${G.hits===0?'¡Sin un solo mordisco!':'¡Lo conseguiste!'} Ahora los tiburones serán más rápidos...</p><button class="btn" id="go" type="button">Siguiente isla</button>`);
+ if(S.lvl>=8){show(`<h2>You reached Treasure Island!</h2><div class="stars">${stars}</div><p>You escaped from every shark. You have ${S.stars} stars and ${S.coins} coins.</p><button class="btn" id="go" type="button">Play again</button>`);$('go').onclick=()=>{S={...S,lvl:1,lives:3,stars:0,coins:0,inv:{harpoon:5,net:1,fish:1,bubble:1,turbo:0,horn:0}};hud();askQuestion()};return}
+ show(`<h2>Level ${S.lvl} complete!</h2><div class="stars">${stars}</div><p>${G.hits===0?'Not a single bite!':'You made it!'} Now the sharks will be faster...</p><button class="btn" id="go" type="button">Next island</button>`);
  $('go').onclick=()=>{S.lvl++;if(S.lives<3)S.lives++;hud();askQuestion()};
 }
-function gameOver(){state='over';show(`<h2>¡Ñam! Te atraparon</h2><p>No pasa nada, los piratas valientes lo intentan otra vez. Recuperas tus 3 vidas y un pescado.</p><button class="btn" id="go" type="button">Reintentar el nivel ${S.lvl}</button>`);$('go').onclick=()=>{S.lives=3;S.inv.fish++;hud();startLevel()}}
+function gameOver(){state='over';show(`<h2>Chomp! They got you</h2><p>That's okay, brave pirates always try again. You get your 3 lives back and a fish.</p><button class="btn" id="go" type="button">Retry level ${S.lvl}</button>`);$('go').onclick=()=>{S.lives=3;S.inv.fish++;hud();startLevel()}}
 
 /* ---------- controles ---------- */
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright'].includes(k)&&state==='play')e.preventDefault();keys[k]=true;if('123456'.includes(k)&&k.length===1)useItem(+k-1);if(k===' '&&state==='play'){e.preventDefault();useItem(0)}});
@@ -193,7 +193,7 @@ function toWorld(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.lef
 cv.addEventListener('pointerdown',e=>{if(state!=='play')return;down=true;target=toWorld(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(down)target=toWorld(e)});
 addEventListener('pointerup',()=>{down=false});
-$('mute').onclick=()=>{S.muted=!S.muted;$('mute').textContent='Sonido: '+(S.muted?'no':'sí');$('mute').setAttribute('aria-pressed',S.muted)};
+$('mute').onclick=()=>{S.muted=!S.muted;$('mute').textContent='Sound: '+(S.muted?'off':'on');$('mute').setAttribute('aria-pressed',S.muted)};
 
 /* ---------- lógica ---------- */
 function update(dt){
@@ -211,7 +211,7 @@ function update(dt){
  for(const sh of G.shots){sh.x+=sh.vx*dt;sh.y+=sh.vy*dt;sh.t-=dt;
   for(const s of G.sharks){if(sh.t<=0)break;if(Math.hypot(s.x-sh.x,s.y-sh.y)<(s.chase?30:24)){sh.t=0;
    if(sh.type==='net'){s.net=5;tone(200,.3,'triangle',.12)}else{s.stun=3;const d=Math.hypot(s.x-p.x,s.y-p.y)||1;s.fx=(s.x-p.x)/d;s.fy=(s.y-p.y)/d;tone(160,.25,'sawtooth',.12,80)}
-   burst(sh.x,sh.y,'#e6fbff',14);S.coins+=2;hud();G.parts.push({x:s.x,y:s.y-24,vx:0,vy:-30,t:1.1,txt:sh.type==='net'?'¡Atrapado!':'¡Mareado!'})}}}
+   burst(sh.x,sh.y,'#e6fbff',14);S.coins+=2;hud();G.parts.push({x:s.x,y:s.y-24,vx:0,vy:-30,t:1.1,txt:sh.type==='net'?'Trapped!':'Dizzy!'})}}}
  G.shots=G.shots.filter(sh=>sh.t>0);
  if(G.fish){G.fish.t-=dt;if(G.fish.t<=0)G.fish=null}
  for(const s of G.sharks){
@@ -292,7 +292,7 @@ function drawIsland(i){
   cx.fillStyle='#3b2a18';cx.beginPath();cx.arc(fx,fy,3.5,0,6.28);cx.fill();
   const wv=Math.sin(G.t*6)*3,gr=cx.createLinearGradient(fx,fy,fx+34,fy);gr.addColorStop(0,'#c0221a');gr.addColorStop(.5,'#ef4136');gr.addColorStop(1,'#a51b14');cx.fillStyle=gr;
   cx.beginPath();cx.moveTo(fx,fy-1);cx.bezierCurveTo(fx+10,fy-12+wv,fx+22,fy-2-wv,fx+34,fy-10+wv);cx.lineTo(fx+34,fy+8+wv);cx.bezierCurveTo(fx+22,fy+12-wv,fx+10,fy+2+wv,fx,fy+10);cx.fill()}
- const lbl=i.kind==='goal'?'META':i.kind==='start'?'SALIDA':'';
+ const lbl=i.kind==='goal'?'FINISH':i.kind==='start'?'START':'';
  if(lbl){cx.font='800 17px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillStyle='rgba(0,0,0,.35)';cx.fillText(lbl,i.x+1,i.y+i.r-9);cx.fillStyle='#fffdf3';cx.fillText(lbl,i.x,i.y+i.r-10)}
 }
 
@@ -392,7 +392,7 @@ function draw(){
  for(const r of G.rings){cx.strokeStyle=`rgba(255,255,255,${.8*(1-r.r/340)})`;cx.lineWidth=4;cx.beginPath();cx.arc(r.x,r.y,r.r,0,6.28);cx.stroke()}
  for(const q of G.parts){if(q.txt){cx.font='800 18px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillStyle='rgba(0,0,0,.4)';cx.fillText(q.txt,q.x+1,q.y+1);cx.fillStyle='#fff';cx.fillText(q.txt,q.x,q.y)}else{cx.fillStyle=q.c;cx.globalAlpha=Math.min(1,q.t*2);cx.beginPath();cx.arc(q.x,q.y,3,0,6.28);cx.fill();cx.globalAlpha=1}}
  vignette();
- if(state==='play'&&G.t<2.5){cx.fillStyle='rgba(3,30,45,.6)';cx.fillRect(W/2-190,20,380,46);cx.fillStyle='#fff';cx.font='800 26px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText('¡Llega a la isla de la bandera!',W/2,52)}
+ if(state==='play'&&G.t<2.5){cx.fillStyle='rgba(3,30,45,.6)';cx.fillRect(W/2-190,20,380,46);cx.fillStyle='#fff';cx.font='800 26px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText('Reach the island with the flag!',W/2,52)}
  cx.restore();
 }
 function fit(){const r=frame.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
