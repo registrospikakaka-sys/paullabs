@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PauLLaBS · Juegos para niños</title>
+<meta name="description" content="PauLLaBS: juegos web para niños, sin anuncios.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1f2a37;font:18px/1.4 ui-rounded,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 40px}
+header{text-align:center;margin-bottom:28px}
+h1{margin:0;font-size:clamp(44px,10vw,80px);line-height:1;font-weight:900;letter-spacing:-1px}
+h1 span:nth-child(1){color:#ff6b4a}h1 span:nth-child(2){color:#f5b301}h1 span:nth-child(3){color:#2f9e44}h1 span:nth-child(4){color:#0e7f8c}h1 span:nth-child(5){color:#7048e8}
+.sub{margin:8px 0 0;color:#5b6675;font-size:clamp(16px,3vw,20px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.game{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;background:#fff;border:3px solid #e6e9ef;border-radius:20px;overflow:hidden;box-shadow:0 4px 0 #e6e9ef;transition:transform .15s,box-shadow .15s,border-color .15s}
+.game:hover,.game:focus-visible{transform:translateY(-4px);border-color:var(--c,#0e7f8c);box-shadow:0 8px 0 var(--c,#0e7f8c);outline:none}
+.pic{display:grid;place-items:center;aspect-ratio:4/3;background:var(--c,#0e7f8c);font-size:56px;line-height:1}
+.info{padding:10px 12px 12px}
+.info h2{margin:0;font-size:18px;line-height:1.2}
+.info p{margin:4px 0 0;font-size:14px;color:#5b6675}
+.soon{border-style:dashed;box-shadow:none;cursor:default}
+.soon .pic{background:#f3f4f6;color:#9aa3af}
+footer{text-align:center;color:#8a94a3;font-size:14px;margin-top:36px}
+@media(prefers-reduced-motion:reduce){.game{transition:none}.game:hover,.game:focus-visible{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 aria-label="PauLLaBS"><span>Pa</span><span>u</span><span>LL</span><span>a</span><span>BS</span></h1>
+    <p class="sub">Juegos para niños. ¡Elige uno y a jugar!</p>
+  </header>
+
+  <ul class="grid">
+    <!-- ===== JUEGOS =====
+         Para añadir un juego nuevo: copia un bloque <li>...</li>, pégalo debajo
+         y cambia el enlace (carpeta/index.html), el dibujo, el color, el título y la frase. -->
+
+    <li>
+      <a class="game" href="tiburones/" style="--c:#0e7f8c">
+        <div class="pic" aria-hidden="true">🦈</div>
+        <div class="info">
+          <h2>Escapa de los tiburones</h2>
+          <p>Cruza el mar en tu balsa de isla en isla.</p>
+        </div>
+      </a>
+    </li>
+
+    <!-- Tarjeta "Próximamente": bórrala cuando tengas más juegos -->
+    <li>
+      <div class="game soon" aria-label="Próximamente un juego nuevo">
+        <div class="pic" aria-hidden="true">✨</div>
+        <div class="info">
+          <h2>Próximamente</h2>
+          <p>¡Muy pronto, un juego nuevo!</p>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <footer>PauLLaBS · Sin anuncios y sin recoger datos.</footer>
+</div>
+</body>
+</html>
